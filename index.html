@@ -27,11 +27,12 @@
   @media (prefers-reduced-motion: reduce) { .logo i { animation: none; height: 70%; } }
   h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(20px, 4vw, 28px); letter-spacing: .12em; margin: 0; }
   h1 b { color: var(--amber); }
+  .ver { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0; color: var(--amber); border: 1px solid var(--amber); border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: middle; }
   .sub { color: var(--mute); font-size: 12px; margin: 0; }
 
   main { max-width: 1200px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 20px; align-items: start; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
-  .card h2 { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .card h2 { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .card h2 small { font-family: "Noto Sans KR"; letter-spacing: 0; text-transform: none; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
@@ -40,27 +41,37 @@
     font: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
     border-radius: 999px; padding: 5px 12px 5px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
   }
-  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3a3e45; transition: .15s; }
+  .chip small, .sec small { font-size: 11px; color: var(--mute); }
+  .chip::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #3a3e45; transition: .15s; }
   .chip[aria-pressed="true"] { border-color: var(--amber); color: #fff; }
   .chip[aria-pressed="true"]::before { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
   .ex .chip[aria-pressed="true"] { border-color: var(--red); }
   .ex .chip[aria-pressed="true"]::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
   .chip:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
+  .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .presets .chip { justify-content: center; padding: 9px 6px; border-radius: 10px; }
+  .presets .chip::before { display: none; }
+  .ghost { font: inherit; font-size: 12px; cursor: pointer; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; letter-spacing: 0; text-transform: none; }
+  .ghost:hover { color: var(--amber); border-color: var(--amber); }
+
   input[type=text], input[type=number], select {
     font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; width: 100%;
   }
   .custom { margin-top: 10px; }
+  .warn { display: none; color: var(--red); font-size: 12px; margin-top: 6px; }
+  .warn.on { display: block; }
   .fader { display: flex; align-items: center; gap: 12px; }
-  .fader input[type=range] { flex: 1; accent-color: var(--amber); }
+  .fader input[type=range] { flex: 1; min-width: 0; accent-color: var(--amber); }
   .fader output, .fader input[type=number] { font-family: "JetBrains Mono", monospace; color: var(--amber); width: 72px; text-align: right; }
   .label { font-size: 12px; color: var(--mute); margin: 12px 0 6px; }
   .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .seg .chip { justify-content: center; padding: 6px 4px; }
+  .seg .chip { justify-content: center; padding: 6px 4px; flex-direction: column; gap: 0; border-radius: 10px; }
   .seg .chip::before { display: none; }
 
   .lane { display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; padding: 8px; background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; }
   .sec { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #1f2e2c; color: var(--cyan); border: 1px solid #2e4b47; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  .sec small { font-family: "Noto Sans KR", sans-serif; margin-left: 4px; }
   .sec:hover { border-color: var(--red); color: var(--red); text-decoration: line-through; }
   .add .sec { background: var(--panel2); color: var(--mute); border-color: var(--line); }
   .add .sec:hover { color: var(--cyan); border-color: var(--cyan); text-decoration: none; }
@@ -88,33 +99,43 @@
     .jump { display: block; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 5; padding: 12px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
     body { padding-bottom: 70px; }
   }
+  @media (max-width: 520px) {
+    .presets { grid-template-columns: repeat(2, 1fr); }
+    .seg { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div><h1>GYUIN <b>SUNO</b> LAB</h1><p class="sub">Suno 스타일 프롬프트 생성기</p></div>
+  <div><h1>GYUIN <b>SUNO</b> LAB<span class="ver">v1.2</span></h1><p class="sub">Suno 스타일 프롬프트 생성기</p></div>
 </header>
 
 <main>
   <section>
+    <div class="card"><h2>Presets <small>추천 프리셋</small><button type="button" class="ghost" id="resetBtn">↺ 전체 초기화</button></h2>
+      <div class="presets chips" id="presets"></div>
+      <p class="note">추천값은 정답이 아니라 음악 제작의 <b>출발점</b>이에요. 프리셋을 고른 뒤 원하는 대로 자유롭게 바꿔 보세요.</p>
+    </div>
+
     <div class="card"><h2>Genre <small>장르</small></h2>
       <div class="chips" data-group="genre"></div>
-      <input class="custom" type="text" id="genreCustom" placeholder="직접 입력 (쉼표로 구분) 예: shoegaze, bossa nova">
+      <input class="custom" type="text" id="genreCustom" placeholder="영어로 직접 입력 (쉼표로 구분) 예: shoegaze, bossa nova">
+      <div class="warn" id="genreWarn">한글이 들어간 항목은 프롬프트에서 빠져요. 영어로 입력해 주세요.</div>
     </div>
 
     <div class="card"><h2>Mood &amp; Emotion <small>분위기·감정</small></h2>
       <div class="chips" data-group="mood"></div>
     </div>
 
-    <div class="card"><h2>Tempo <small>BPM</small></h2>
+    <div class="card"><h2>Tempo <small>BPM · 분당 박자 수</small></h2>
       <div class="fader"><input type="range" id="bpm" min="60" max="180" value="100" aria-label="BPM"><input type="number" id="bpmNum" min="40" max="220" value="100" aria-label="BPM 숫자"></div>
       <label class="label"><input type="checkbox" id="bpmOn" checked> 프롬프트에 BPM 넣기</label>
     </div>
 
     <div class="card"><h2>Vocal <small>보컬</small></h2>
       <div class="seg chips" data-group="gender" data-single></div>
-      <div class="label">음색</div>
+      <div class="label">Tone · 음색</div>
       <div class="chips" data-group="tone"></div>
     </div>
 
@@ -131,27 +152,28 @@
       <div class="chips add" id="addSec"></div>
     </div>
 
-    <div class="card"><h2>Advanced <small>Suno 고급 옵션</small></h2>
+    <div class="card"><h2>More Options <small>Suno 고급 옵션</small></h2>
       <div class="row2">
-        <div><div class="label" style="margin-top:0">Weirdness</div>
+        <div><div class="label" style="margin-top:0">Weirdness · 실험성 (높을수록 예측 불가)</div>
           <div class="fader"><input type="range" id="weird" min="0" max="100" value="50" aria-label="Weirdness"><output for="weird" id="weirdOut">50%</output></div></div>
-        <div><div class="label" style="margin-top:0">Style Influence</div>
+        <div><div class="label" style="margin-top:0">Style Influence · 스타일 반영 강도</div>
           <div class="fader"><input type="range" id="infl" min="0" max="100" value="50" aria-label="Style Influence"><output for="infl" id="inflOut">50%</output></div></div>
       </div>
-      <div class="label">Exclude Styles</div>
+      <div class="label">Exclude Styles · 제외할 스타일</div>
       <div class="chips ex" data-group="exclude"></div>
-      <input class="custom" type="text" id="exCustom" placeholder="직접 입력 (쉼표로 구분)">
+      <input class="custom" type="text" id="exCustom" placeholder="영어로 직접 입력 (쉼표로 구분)">
+      <div class="warn" id="exWarn">한글이 들어간 항목은 프롬프트에서 빠져요. 영어로 입력해 주세요.</div>
     </div>
   </section>
 
   <aside id="result">
     <div class="card">
       <h2>Output <small>Suno에 붙여 넣기</small></h2>
-      <div class="outhead"><span>Style of Music<em id="styleLen"></em></span><button class="copy" data-copy="styleOut">복사</button></div>
+      <div class="outhead"><span>Style of Music · 스타일 프롬프트<em id="styleLen"></em></span><button class="copy" data-copy="styleOut">복사</button></div>
       <div class="out" id="styleOut"></div>
       <div class="outhead"><span>Lyrics 칸 · 구조 메타태그</span><button class="copy" data-copy="structOut">복사</button></div>
       <div class="out" id="structOut"></div>
-      <div class="outhead"><span>Exclude Styles</span><button class="copy" data-copy="exOut">복사</button></div>
+      <div class="outhead"><span>Exclude Styles · 제외할 스타일</span><button class="copy" data-copy="exOut">복사</button></div>
       <div class="out" id="exOut"></div>
       <div class="outhead"><span>More Options 슬라이더</span></div>
       <div class="out" id="advOut"></div>
@@ -161,56 +183,95 @@
   </aside>
 </main>
 <footer>
-  <p>GYUIN SUNO LAB은 Suno 공식 서비스가 아니며, Suno와 제휴·후원 관계가 없는 독립적인 프롬프트 제작 도구입니다.<br>생성된 프롬프트는 사용자가 직접 Suno에 붙여 넣어 사용하며, 이 사이트는 입력값을 저장하거나 전송하지 않습니다.</p>
-  <p class="copyright">Copyright © 2026 GYUIN | 작당뮤직 AI 창작연구소</p>
+  <p>GYUIN SUNO LAB은 Suno 공식 서비스가 아니며, Suno와 제휴·후원 관계가 없는 독립적인 프롬프트 제작 도구입니다. 생성된 프롬프트는 사용자가 직접 Suno에 붙여 넣어 사용하며, 이 사이트는 입력값을 저장하거나 전송하지 않습니다.</p>
+  <p class="copyright">GYUIN SUNO LAB v1.2 · Copyright © 2026 GYUIN | 작당뮤직 AI 창작연구소</p>
 </footer>
 <button class="copy jump" onclick="document.getElementById('result').scrollIntoView({behavior:'smooth'})">결과 보기 ↓</button>
 
 <script>
+// [영어 값, 한글 설명] — 프롬프트에는 영어 값만 들어감
 const OPTS = {
-  genre: ["K-Pop","Pop","Ballad","R&B","Hip-hop","Lo-fi","City Pop","EDM","House","Synthwave","Rock","Indie","Acoustic","Folk","Jazz","Neo-soul","Trot","Cinematic","Ambient","Bossa Nova"],
-  mood: ["dreamy","melancholic","nostalgic","euphoric","romantic","uplifting","dark","chill","emotional","energetic","mysterious","warm","bittersweet","epic","playful","calm"],
-  gender: [["female","여성"],["male","남성"],["duet","듀엣"],["none","연주곡"]],
-  tone: ["breathy","airy","husky","powerful","soulful","sweet","raspy","warm","falsetto","whispery","clear","deep"],
-  inst: ["piano","acoustic guitar","electric guitar","bass","synth","808","drums","strings","brass","saxophone","rhodes","pads","violin","cello","flute","lo-fi drums"],
-  length: [["2","~2:00"],["3","~3:00"],["4","~4:00"],["5","~5:00"]],
-  exclude: ["autotune","screaming","rap","heavy distortion","EDM drops","choir","spoken word","metal","country","trap hi-hats"],
+  genre: [["K-Pop","케이팝"],["Pop","팝"],["Ballad","발라드"],["R&B","알앤비"],["Hip-hop","힙합"],["Lo-fi","로파이·빈티지 질감"],["City Pop","시티팝"],["EDM","일렉트로닉 댄스"],["House","하우스"],["Synthwave","80년대 신스"],["Rock","록"],["Indie","인디"],["Acoustic","어쿠스틱"],["Folk","포크"],["Jazz","재즈"],["Neo-soul","네오소울"],["Trot","트로트"],["Cinematic","영화음악풍"],["Ambient","공간감 있는 배경음"],["Bossa Nova","보사노바"]],
+  mood: [["dreamy","몽환적인"],["melancholic","애잔한"],["nostalgic","향수 어린"],["euphoric","벅차오르는"],["romantic","로맨틱한"],["uplifting","희망찬"],["dark","어두운"],["chill","편안한"],["emotional","감성적인"],["energetic","에너지 넘치는"],["mysterious","신비로운"],["warm","따뜻한"],["bittersweet","달콤씁쓸한"],["epic","웅장한"],["playful","경쾌한"],["calm","차분한"]],
+  gender: [["female","여성"],["male","남성"],["duet","혼성 듀엣"],["none","연주곡"]],
+  tone: [["breathy","숨결 섞인"],["airy","가볍고 맑은"],["husky","허스키한"],["powerful","힘 있는"],["soulful","소울풀한"],["sweet","달콤한"],["raspy","거칠고 갈라지는"],["warm","따뜻한"],["falsetto","가성"],["whispery","속삭이는"],["clear","맑은"],["deep","깊고 낮은"]],
+  inst: [["piano","피아노"],["acoustic guitar","통기타"],["electric guitar","일렉 기타"],["bass","베이스"],["synth","신시사이저"],["808","808 저음 베이스"],["drums","드럼"],["strings","현악 합주"],["brass","금관악기"],["saxophone","색소폰"],["rhodes","로즈 전자피아노"],["pads","배경 신스 패드"],["violin","바이올린"],["cello","첼로"],["flute","플루트"],["lo-fi drums","로파이 드럼"]],
+  length: [["2","약 2분"],["3","약 3분"],["4","약 4분"],["5","약 5분"]],
+  exclude: [["autotune","오토튠"],["screaming","샤우팅"],["rap","랩"],["heavy distortion","강한 디스토션"],["EDM drops","EDM 드롭"],["choir","합창"],["spoken word","내레이션"],["metal","메탈"],["country","컨트리"],["trap hi-hats","트랩 하이햇"]],
 };
-const PRESETS = {
+const KO_SEC = { "Intro":"도입","Verse":"절","Pre-Chorus":"후렴 전 빌드업","Chorus":"후렴","Post-Chorus":"후렴 뒤 훅","Hook":"귀에 꽂히는 구절","Bridge":"전환부","Breakdown":"악기를 덜어내는 구간","Build":"고조","Drop":"절정 폭발","Interlude":"간주","Instrumental Break":"연주 구간","Guitar Solo":"기타 솔로","Outro":"마무리","Fade Out":"점점 작아지며 끝","End":"끝" };
+const SECTIONS = Object.keys(KO_SEC);
+const LANES = {
   2: ["Intro","Verse","Chorus","Verse","Chorus","Outro"],
   3: ["Intro","Verse","Pre-Chorus","Chorus","Verse","Pre-Chorus","Chorus","Bridge","Chorus","Outro"],
   4: ["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Verse","Pre-Chorus","Chorus","Bridge","Instrumental Break","Chorus","Chorus","Outro"],
   5: ["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Verse","Pre-Chorus","Chorus","Interlude","Bridge","Breakdown","Build","Chorus","Chorus","Outro"],
 };
-const SECTIONS = ["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Hook","Bridge","Breakdown","Build","Drop","Interlude","Instrumental Break","Guitar Solo","Outro","Fade Out","End"];
+const DEFAULT = { genre: ["K-Pop"], mood: ["dreamy"], gender: ["female"], tone: ["breathy"], inst: ["piano","synth"], length: ["3"], exclude: [], bpm: 100, weird: 50, infl: 50 };
+const PRESETS = [
+  { name: "감성 발라드", genre: ["Ballad"], mood: ["emotional","melancholic","bittersweet"], bpm: 72, gender: ["female"], tone: ["soulful","clear"], inst: ["piano","strings","cello","bass"], length: ["4"], exclude: ["rap","EDM drops","heavy distortion"], weird: 30, infl: 70 },
+  { name: "몽환적 K-POP", genre: ["K-Pop","Synthwave"], mood: ["dreamy","nostalgic","emotional"], bpm: 108, gender: ["female"], tone: ["airy","breathy"], inst: ["synth","pads","bass","drums"], length: ["3"], exclude: ["heavy distortion","screaming"], weird: 55, infl: 60 },
+  { name: "로파이 재즈", genre: ["Lo-fi","Jazz"], mood: ["chill","warm","calm"], bpm: 82, gender: ["none"], tone: [], inst: ["rhodes","lo-fi drums","bass","saxophone"], length: ["3"], exclude: ["autotune","EDM drops"], weird: 45, infl: 55,
+    lane: ["Intro","Verse","Chorus","Interlude","Verse","Chorus","Outro"] },
+  { name: "시네마틱 OST", genre: ["Cinematic","Ambient"], mood: ["epic","emotional","mysterious"], bpm: 90, gender: ["none"], tone: [], inst: ["strings","cello","piano","brass","pads"], length: ["4"], exclude: ["rap","autotune"], weird: 50, infl: 65,
+    lane: ["Intro","Build","Instrumental Break","Breakdown","Build","Drop","Outro","Fade Out"] },
+  { name: "시티팝", genre: ["City Pop"], mood: ["nostalgic","romantic","uplifting"], bpm: 112, gender: ["female"], tone: ["sweet","clear"], inst: ["electric guitar","bass","rhodes","synth","brass","drums"], length: ["3"], exclude: ["trap hi-hats","heavy distortion"], weird: 40, infl: 70 },
+  { name: "어쿠스틱 팝", genre: ["Acoustic","Pop"], mood: ["warm","uplifting","playful"], bpm: 100, gender: ["male"], tone: ["warm","clear"], inst: ["acoustic guitar","piano","bass","drums"], length: ["3"], exclude: ["EDM drops","heavy distortion"], weird: 30, infl: 70 },
+];
+const GROUPS = ["genre","mood","gender","tone","inst","length","exclude"];
 
 const $ = id => document.getElementById(id);
-const sel = { genre: ["K-Pop"], mood: ["dreamy"], gender: ["female"], tone: ["breathy"], inst: ["piano","synth"], length: ["3"], exclude: [] };
-let lane = [...PRESETS[3]];
+const label = (en, ko) => `${en} <small>${ko}</small>`;
+let sel = {}, lane = [];
 
 // 칩 그룹 렌더: data-single이면 하나만 선택
 document.querySelectorAll("[data-group]").forEach(box => {
   const g = box.dataset.group, single = box.hasAttribute("data-single");
-  box.innerHTML = OPTS[g].map(o => {
-    const [v, l] = Array.isArray(o) ? o : [o, o];
-    return `<button type="button" class="chip" data-v="${v}" aria-pressed="${sel[g].includes(v)}">${l}</button>`;
-  }).join("");
+  box.innerHTML = OPTS[g].map(([v, ko]) => `<button type="button" class="chip" data-v="${v}">${g === "length" ? ko : label(v === "none" ? "Instrumental" : v[0].toUpperCase() + v.slice(1), ko)}</button>`).join("");
   box.addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
     const v = b.dataset.v;
     if (single) sel[g] = [v];
     else sel[g] = sel[g].includes(v) ? sel[g].filter(x => x !== v) : [...sel[g], v];
-    box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", sel[g].includes(c.dataset.v)));
-    if (g === "length") lane = [...PRESETS[v]];
+    if (g === "length") lane = [...LANES[v]];
     update();
   });
 });
 
-$("addSec").innerHTML = SECTIONS.map(s => `<button type="button" class="sec">+ ${s}</button>`).join("");
-$("addSec").addEventListener("click", e => { const b = e.target.closest(".sec"); if (b) { lane.push(b.textContent.slice(2)); update(); } });
+$("presets").innerHTML = PRESETS.map((p, i) => `<button type="button" class="chip" data-i="${i}">${p.name}</button>`).join("");
+// 마지막으로 불러온 상태(base)에서 바뀐 게 있을 때만 확인창
+let base = "";
+const snap = () => JSON.stringify([sel, lane, ...["bpmNum","weird","infl","genreCustom","exCustom"].map(id => $(id).value), $("bpmOn").checked]);
+const safe = msg => snap() === base || confirm(msg);
+$("presets").addEventListener("click", e => {
+  const b = e.target.closest(".chip");
+  if (b && safe(`'${PRESETS[b.dataset.i].name}' 프리셋을 적용할까요?\n지금 선택한 설정은 프리셋 값으로 바뀝니다.`)) apply(PRESETS[b.dataset.i], b.dataset.i);
+});
+$("resetBtn").addEventListener("click", () => { if (safe("모든 설정을 기본값으로 되돌릴까요?\n지금 선택한 설정은 사라집니다.")) apply(DEFAULT); });
+
+function apply(p, presetIdx) {
+  sel = Object.fromEntries(GROUPS.map(g => [g, [...p[g]]]));
+  lane = [...(p.lane || LANES[p.length[0]])];
+  $("bpm").value = $("bpmNum").value = p.bpm;
+  $("weird").value = p.weird; $("infl").value = p.infl;
+  $("genreCustom").value = $("exCustom").value = "";
+  $("bpmOn").checked = true;
+  $("presets").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.i === presetIdx));
+  update();
+  base = snap();
+}
+
+$("addSec").innerHTML = SECTIONS.map(s => `<button type="button" class="sec" data-s="${s}">+ ${label(s, KO_SEC[s])}</button>`).join("");
+$("addSec").addEventListener("click", e => { const b = e.target.closest(".sec"); if (b) { lane.push(b.dataset.s); update(); } });
 $("lane").addEventListener("click", e => { const b = e.target.closest(".sec"); if (b) { lane.splice(+b.dataset.i, 1); update(); } });
 
-const list = s => s.split(",").map(x => x.trim()).filter(Boolean);
+const HANGUL = /[ㄱ-ㅎㅏ-ㅣ가-힣]/;
+// 한글 항목은 제외하고, 제외됐으면 경고 표시
+const list = (id, warnId) => {
+  const all = $(id).value.split(",").map(x => x.trim()).filter(Boolean);
+  $(warnId).classList.toggle("on", all.some(x => HANGUL.test(x)));
+  return all.filter(x => !HANGUL.test(x));
+};
 
 function buildStyle(s) {
   const vocal = s.gender === "none" ? "instrumental, no vocals"
@@ -219,13 +280,17 @@ function buildStyle(s) {
 }
 console.assert(buildStyle({ genre: ["Lo-fi"], mood: ["chill"], bpm: 80, gender: "male", tone: ["warm"], inst: ["piano"] })
   === "Lo-fi, chill, 80 BPM, warm male vocals, piano", "buildStyle self-check failed");
+console.assert(PRESETS.every(p => !HANGUL.test(buildStyle({ ...p, gender: p.gender[0] })) && GROUPS.every(g => p[g].every(v => OPTS[g].some(o => o[0] === v)))),
+  "preset self-check failed");
 
 function update() {
   const style = buildStyle({
-    genre: [...sel.genre, ...list($("genreCustom").value)], mood: sel.mood,
+    genre: [...sel.genre, ...list("genreCustom", "genreWarn")], mood: sel.mood,
     bpm: $("bpmOn").checked ? $("bpmNum").value : "", gender: sel.gender[0], tone: sel.tone, inst: sel.inst,
   });
-  const ex = [...sel.exclude, ...list($("exCustom").value)].join(", ");
+  const ex = [...sel.exclude, ...list("exCustom", "exWarn")].join(", ");
+  document.querySelectorAll("[data-group]").forEach(box =>
+    box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", sel[box.dataset.group].includes(c.dataset.v))));
   set("styleOut", style, "장르나 분위기를 골라 주세요");
   $("styleLen").textContent = `${style.length}자`;
   set("structOut", lane.map(x => `[${x}]`).join("\n"), "섹션을 추가해 주세요");
@@ -233,7 +298,7 @@ function update() {
   set("advOut", `Weirdness ${$("weird").value}%  ·  Style Influence ${$("infl").value}%`);
   $("weirdOut").value = $("weird").value + "%";
   $("inflOut").value = $("infl").value + "%";
-  $("lane").innerHTML = lane.map((x, i) => `<button type="button" class="sec" data-i="${i}" aria-label="${x} 삭제">${x}</button>`).join("");
+  $("lane").innerHTML = lane.map((x, i) => `<button type="button" class="sec" data-i="${i}" aria-label="${x} 삭제">${label(x, KO_SEC[x])}</button>`).join("");
 }
 function set(id, text, empty) { const el = $(id); el.textContent = text || empty; el.classList.toggle("empty", !text); }
 
@@ -253,7 +318,7 @@ document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click"
   setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 1200);
 }));
 
-update();
+apply(DEFAULT);
 </script>
 </body>
 </html>
