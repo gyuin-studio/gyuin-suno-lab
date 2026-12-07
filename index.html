@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYUIN SUNO LAB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111214; --panel: #1a1c20; --panel2: #22252a; --line: #2e3238;
+    --text: #e9e6df; --mute: #8b8f97; --amber: #ffb547; --cyan: #4fd1c5; --red: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #2a2216 0%, transparent 60%), var(--bg);
+    color: var(--text); font-family: "Noto Sans KR", system-ui, sans-serif; font-size: 14px; line-height: 1.5;
+  }
+  header { padding: 28px 16px 8px; max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .logo { display: flex; gap: 3px; align-items: flex-end; height: 30px; }
+  .logo i { width: 5px; background: var(--amber); border-radius: 2px; animation: eq 1.2s ease-in-out infinite; }
+  .logo i:nth-child(2) { animation-delay: .2s; background: var(--cyan); }
+  .logo i:nth-child(3) { animation-delay: .4s; }
+  .logo i:nth-child(4) { animation-delay: .6s; background: var(--cyan); }
+  @keyframes eq { 0%,100% { height: 30%; } 50% { height: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .logo i { animation: none; height: 70%; } }
+  h1 { font-family: "Space Grotesk", sans-serif; font-size: clamp(20px, 4vw, 28px); letter-spacing: .12em; margin: 0; }
+  h1 b { color: var(--amber); }
+  .sub { color: var(--mute); font-size: 12px; margin: 0; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 20px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font-family: "Space Grotesk", sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .card h2 small { font-family: "Noto Sans KR"; letter-spacing: 0; text-transform: none; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    font: inherit; font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 12px 5px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3a3e45; transition: .15s; }
+  .chip[aria-pressed="true"] { border-color: var(--amber); color: #fff; }
+  .chip[aria-pressed="true"]::before { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .ex .chip[aria-pressed="true"] { border-color: var(--red); }
+  .ex .chip[aria-pressed="true"]::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .chip:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  input[type=text], input[type=number], select {
+    font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; width: 100%;
+  }
+  .custom { margin-top: 10px; }
+  .fader { display: flex; align-items: center; gap: 12px; }
+  .fader input[type=range] { flex: 1; accent-color: var(--amber); }
+  .fader output, .fader input[type=number] { font-family: "JetBrains Mono", monospace; color: var(--amber); width: 72px; text-align: right; }
+  .label { font-size: 12px; color: var(--mute); margin: 12px 0 6px; }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .seg .chip { justify-content: center; padding: 6px 4px; }
+  .seg .chip::before { display: none; }
+
+  .lane { display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; padding: 8px; background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; }
+  .sec { font-family: "JetBrains Mono", monospace; font-size: 12px; background: #1f2e2c; color: var(--cyan); border: 1px solid #2e4b47; border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+  .sec:hover { border-color: var(--red); color: var(--red); text-decoration: line-through; }
+  .add .sec { background: var(--panel2); color: var(--mute); border-color: var(--line); }
+  .add .sec:hover { color: var(--cyan); border-color: var(--cyan); text-decoration: none; }
+
+  aside { position: sticky; top: 16px; }
+  .out { background: #0c0d0f; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-family: "JetBrains Mono", monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; min-height: 44px; color: #f3efe6; }
+  .out.empty { color: var(--mute); }
+  .outhead { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; }
+  .outhead:first-of-type { margin-top: 0; }
+  .outhead span { font-size: 12px; color: var(--mute); }
+  .outhead em { font-style: normal; font-family: "JetBrains Mono"; color: #5d626a; margin-left: 6px; }
+  .copy { font: inherit; font-size: 12px; cursor: pointer; color: var(--bg); background: var(--amber); border: 0; border-radius: 999px; padding: 4px 12px; font-weight: 500; }
+  .copy.ok { background: var(--cyan); }
+  .copyall { width: 100%; margin-top: 16px; padding: 10px; font-size: 14px; }
+  .note { color: var(--mute); font-size: 12px; margin: 12px 0 0; }
+  .jump { display: none; }
+  footer { max-width: 1200px; margin: 8px auto 0; padding: 20px 16px 32px; border-top: 1px solid var(--line); text-align: center; color: var(--mute); font-size: 12px; }
+  footer p { margin: 0 0 8px; }
+  footer .copyright { color: var(--text); font-family: "Space Grotesk", "Noto Sans KR", sans-serif; letter-spacing: .04em; }
+
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
+    aside { position: static; }
+    .row2 { grid-template-columns: 1fr; }
+    .jump { display: block; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 5; padding: 12px; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+    body { padding-bottom: 70px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div><h1>GYUIN <b>SUNO</b> LAB</h1><p class="sub">Suno 스타일 프롬프트 생성기</p></div>
+</header>
+
+<main>
+  <section>
+    <div class="card"><h2>Genre <small>장르</small></h2>
+      <div class="chips" data-group="genre"></div>
+      <input class="custom" type="text" id="genreCustom" placeholder="직접 입력 (쉼표로 구분) 예: shoegaze, bossa nova">
+    </div>
+
+    <div class="card"><h2>Mood &amp; Emotion <small>분위기·감정</small></h2>
+      <div class="chips" data-group="mood"></div>
+    </div>
+
+    <div class="card"><h2>Tempo <small>BPM</small></h2>
+      <div class="fader"><input type="range" id="bpm" min="60" max="180" value="100" aria-label="BPM"><input type="number" id="bpmNum" min="40" max="220" value="100" aria-label="BPM 숫자"></div>
+      <label class="label"><input type="checkbox" id="bpmOn" checked> 프롬프트에 BPM 넣기</label>
+    </div>
+
+    <div class="card"><h2>Vocal <small>보컬</small></h2>
+      <div class="seg chips" data-group="gender" data-single></div>
+      <div class="label">음색</div>
+      <div class="chips" data-group="tone"></div>
+    </div>
+
+    <div class="card"><h2>Instruments <small>악기 구성</small></h2>
+      <div class="chips" data-group="inst"></div>
+    </div>
+
+    <div class="card"><h2>Structure <small>곡 구조 · 목표 길이</small></h2>
+      <div class="label" style="margin-top:0">목표 길이 (구조 프리셋을 불러옵니다)</div>
+      <div class="seg chips" data-group="length" data-single></div>
+      <div class="label">구조 — 섹션을 누르면 삭제</div>
+      <div class="lane" id="lane"></div>
+      <div class="label">섹션 추가</div>
+      <div class="chips add" id="addSec"></div>
+    </div>
+
+    <div class="card"><h2>Advanced <small>Suno 고급 옵션</small></h2>
+      <div class="row2">
+        <div><div class="label" style="margin-top:0">Weirdness</div>
+          <div class="fader"><input type="range" id="weird" min="0" max="100" value="50" aria-label="Weirdness"><output for="weird" id="weirdOut">50%</output></div></div>
+        <div><div class="label" style="margin-top:0">Style Influence</div>
+          <div class="fader"><input type="range" id="infl" min="0" max="100" value="50" aria-label="Style Influence"><output for="infl" id="inflOut">50%</output></div></div>
+      </div>
+      <div class="label">Exclude Styles</div>
+      <div class="chips ex" data-group="exclude"></div>
+      <input class="custom" type="text" id="exCustom" placeholder="직접 입력 (쉼표로 구분)">
+    </div>
+  </section>
+
+  <aside id="result">
+    <div class="card">
+      <h2>Output <small>Suno에 붙여 넣기</small></h2>
+      <div class="outhead"><span>Style of Music<em id="styleLen"></em></span><button class="copy" data-copy="styleOut">복사</button></div>
+      <div class="out" id="styleOut"></div>
+      <div class="outhead"><span>Lyrics 칸 · 구조 메타태그</span><button class="copy" data-copy="structOut">복사</button></div>
+      <div class="out" id="structOut"></div>
+      <div class="outhead"><span>Exclude Styles</span><button class="copy" data-copy="exOut">복사</button></div>
+      <div class="out" id="exOut"></div>
+      <div class="outhead"><span>More Options 슬라이더</span></div>
+      <div class="out" id="advOut"></div>
+      <button class="copy copyall" data-copy="all">전체 복사</button>
+      <p class="note">Weirdness·Style Influence·Exclude는 Suno의 More Options 칸에서 따로 설정해요. 곡 길이는 Suno가 정확히 지키지 않아서, 구조의 섹션 수로 길이를 맞춰요.</p>
+    </div>
+  </aside>
+</main>
+<footer>
+  <p>GYUIN SUNO LAB은 Suno 공식 서비스가 아니며, Suno와 제휴·후원 관계가 없는 독립적인 프롬프트 제작 도구입니다.<br>생성된 프롬프트는 사용자가 직접 Suno에 붙여 넣어 사용하며, 이 사이트는 입력값을 저장하거나 전송하지 않습니다.</p>
+  <p class="copyright">Copyright © 2026 GYUIN | 작당뮤직 AI 창작연구소</p>
+</footer>
+<button class="copy jump" onclick="document.getElementById('result').scrollIntoView({behavior:'smooth'})">결과 보기 ↓</button>
+
+<script>
+const OPTS = {
+  genre: ["K-Pop","Pop","Ballad","R&B","Hip-hop","Lo-fi","City Pop","EDM","House","Synthwave","Rock","Indie","Acoustic","Folk","Jazz","Neo-soul","Trot","Cinematic","Ambient","Bossa Nova"],
+  mood: ["dreamy","melancholic","nostalgic","euphoric","romantic","uplifting","dark","chill","emotional","energetic","mysterious","warm","bittersweet","epic","playful","calm"],
+  gender: [["female","여성"],["male","남성"],["duet","듀엣"],["none","연주곡"]],
+  tone: ["breathy","airy","husky","powerful","soulful","sweet","raspy","warm","falsetto","whispery","clear","deep"],
+  inst: ["piano","acoustic guitar","electric guitar","bass","synth","808","drums","strings","brass","saxophone","rhodes","pads","violin","cello","flute","lo-fi drums"],
+  length: [["2","~2:00"],["3","~3:00"],["4","~4:00"],["5","~5:00"]],
+  exclude: ["autotune","screaming","rap","heavy distortion","EDM drops","choir","spoken word","metal","country","trap hi-hats"],
+};
+const PRESETS = {
+  2: ["Intro","Verse","Chorus","Verse","Chorus","Outro"],
+  3: ["Intro","Verse","Pre-Chorus","Chorus","Verse","Pre-Chorus","Chorus","Bridge","Chorus","Outro"],
+  4: ["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Verse","Pre-Chorus","Chorus","Bridge","Instrumental Break","Chorus","Chorus","Outro"],
+  5: ["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Verse","Pre-Chorus","Chorus","Interlude","Bridge","Breakdown","Build","Chorus","Chorus","Outro"],
+};
+const SECTIONS = ["Intro","Verse","Pre-Chorus","Chorus","Post-Chorus","Hook","Bridge","Breakdown","Build","Drop","Interlude","Instrumental Break","Guitar Solo","Outro","Fade Out","End"];
+
+const $ = id => document.getElementById(id);
+const sel = { genre: ["K-Pop"], mood: ["dreamy"], gender: ["female"], tone: ["breathy"], inst: ["piano","synth"], length: ["3"], exclude: [] };
+let lane = [...PRESETS[3]];
+
+// 칩 그룹 렌더: data-single이면 하나만 선택
+document.querySelectorAll("[data-group]").forEach(box => {
+  const g = box.dataset.group, single = box.hasAttribute("data-single");
+  box.innerHTML = OPTS[g].map(o => {
+    const [v, l] = Array.isArray(o) ? o : [o, o];
+    return `<button type="button" class="chip" data-v="${v}" aria-pressed="${sel[g].includes(v)}">${l}</button>`;
+  }).join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const v = b.dataset.v;
+    if (single) sel[g] = [v];
+    else sel[g] = sel[g].includes(v) ? sel[g].filter(x => x !== v) : [...sel[g], v];
+    box.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", sel[g].includes(c.dataset.v)));
+    if (g === "length") lane = [...PRESETS[v]];
+    update();
+  });
+});
+
+$("addSec").innerHTML = SECTIONS.map(s => `<button type="button" class="sec">+ ${s}</button>`).join("");
+$("addSec").addEventListener("click", e => { const b = e.target.closest(".sec"); if (b) { lane.push(b.textContent.slice(2)); update(); } });
+$("lane").addEventListener("click", e => { const b = e.target.closest(".sec"); if (b) { lane.splice(+b.dataset.i, 1); update(); } });
+
+const list = s => s.split(",").map(x => x.trim()).filter(Boolean);
+
+function buildStyle(s) {
+  const vocal = s.gender === "none" ? "instrumental, no vocals"
+    : `${s.tone.length ? s.tone.join(", ") + " " : ""}${s.gender === "duet" ? "male and female duet vocals" : s.gender + " vocals"}`;
+  return [...s.genre, ...s.mood, s.bpm ? `${s.bpm} BPM` : "", vocal, ...s.inst].filter(Boolean).join(", ");
+}
+console.assert(buildStyle({ genre: ["Lo-fi"], mood: ["chill"], bpm: 80, gender: "male", tone: ["warm"], inst: ["piano"] })
+  === "Lo-fi, chill, 80 BPM, warm male vocals, piano", "buildStyle self-check failed");
+
+function update() {
+  const style = buildStyle({
+    genre: [...sel.genre, ...list($("genreCustom").value)], mood: sel.mood,
+    bpm: $("bpmOn").checked ? $("bpmNum").value : "", gender: sel.gender[0], tone: sel.tone, inst: sel.inst,
+  });
+  const ex = [...sel.exclude, ...list($("exCustom").value)].join(", ");
+  set("styleOut", style, "장르나 분위기를 골라 주세요");
+  $("styleLen").textContent = `${style.length}자`;
+  set("structOut", lane.map(x => `[${x}]`).join("\n"), "섹션을 추가해 주세요");
+  set("exOut", ex, "(없음)");
+  set("advOut", `Weirdness ${$("weird").value}%  ·  Style Influence ${$("infl").value}%`);
+  $("weirdOut").value = $("weird").value + "%";
+  $("inflOut").value = $("infl").value + "%";
+  $("lane").innerHTML = lane.map((x, i) => `<button type="button" class="sec" data-i="${i}" aria-label="${x} 삭제">${x}</button>`).join("");
+}
+function set(id, text, empty) { const el = $(id); el.textContent = text || empty; el.classList.toggle("empty", !text); }
+
+$("bpm").oninput = () => { $("bpmNum").value = $("bpm").value; update(); };
+$("bpmNum").oninput = () => { $("bpm").value = $("bpmNum").value; update(); };
+["genreCustom","exCustom","weird","infl","bpmOn"].forEach(id => $(id).addEventListener("input", update));
+
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const k = b.dataset.copy;
+  const txt = k === "all"
+    ? ["[Style of Music]", "styleOut", "[Lyrics / Structure]", "structOut", "[Exclude Styles]", "exOut", "[More Options]", "advOut"]
+        .map(x => x.startsWith("[") ? x : ($(x).classList.contains("empty") ? "-" : $(x).textContent)).join("\n")
+    : ($(k).classList.contains("empty") ? "" : $(k).textContent);
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const t = document.createElement("textarea"); t.value = txt; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const old = b.textContent; b.textContent = "복사됨 ✓"; b.classList.add("ok");
+  setTimeout(() => { b.textContent = old; b.classList.remove("ok"); }, 1200);
+}));
+
+update();
+</script>
+</body>
+</html>
